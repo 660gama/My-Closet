@@ -9,102 +9,52 @@
   <title>Mi clóset</title>
   <style>
     :root {
-      --bg: #f4f1ea;
-      --card: #fbf9f5;
-      --ink: #1e1d1a;
-      --muted: #656158;
-      --line: #dcd6ca;
-      --accent: #262420;
-      --danger: #b42318;
-      --ok: #166534;
+      --bg: #f4f1ea; --card: #fbf9f5; --ink: #1e1d1a; --muted: #656158;
+      --line: #dcd6ca; --accent: #262420; --danger: #b42318; --ok: #166534;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      padding: 16px 14px 48px;
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--ink); padding: 16px 14px 48px;
     }
     .wrap { max-width: 680px; margin: 0 auto; display: grid; gap: 14px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
-    }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
     .eyebrow { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
     h1 { margin: 4px 0 6px; font-size: 28px; line-height: 1.1; font-weight: 700; }
     h2 { margin: 0 0 6px; font-size: 20px; }
     p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
-    .pill {
-      font-size: 12px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      color: var(--ink);
-    }
-    .drop {
-      margin-top: 12px;
-      border: 1.5px dashed #b9b2a4;
-      border-radius: 14px;
-      padding: 20px 14px;
-      text-align: center;
-      cursor: pointer;
-      display: block;
-    }
+    .pill { font-size: 12px; padding: 5px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--ink); }
+    .drop { margin-top: 12px; border: 1.5px dashed #b9b2a4; border-radius: 14px; padding: 20px 14px; text-align: center; cursor: pointer; display: block; }
     .drop strong { display: block; font-size: 15px; margin-top: 6px; }
     .drop small { display: block; color: var(--muted); margin-top: 4px; }
     input[type="file"] { display: none; }
     label.field { display: block; font-size: 13px; font-weight: 600; margin-top: 12px; }
-    select, button {
-      width: 100%;
-      margin-top: 6px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      font-size: 15px;
-      padding: 12px 14px;
-    }
+    select, button { width: 100%; margin-top: 6px; border-radius: 12px; border: 1px solid var(--line); font-size: 15px; padding: 12px 14px; }
     select { background: #fff; color: var(--ink); }
-    button {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-      font-weight: 600;
-      cursor: pointer;
-    }
+    button { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; cursor: pointer; }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
     button.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
     .msg { margin-top: 10px; font-size: 13px; min-height: 18px; }
     .msg.err { color: var(--danger); font-weight: 600; }
     .msg.ok { color: var(--ok); font-weight: 600; }
+    .mode-switch { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .mode-switch button { width: auto; margin: 0; padding: 8px 12px; font-size: 13px; }
+    .mode-switch button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .outfit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-    .slot {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #fff;
-      padding: 8px;
-      text-align: center;
-      min-height: 138px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
+    .slot { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 8px; text-align: center; min-height: 138px; display: flex; flex-direction: column; justify-content: space-between; }
     .slot span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .slot img { width: 100%; height: 92px; object-fit: cover; border-radius: 8px; }
+    .stage-3d-wrap { margin-top: 12px; border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 10px; display: grid; gap: 8px; }
+    #stage3d { width: 100%; height: 410px; border-radius: 12px; overflow: hidden; background: linear-gradient(180deg, #f3efe7 0%, #e4ddd0 100%); border: 1px solid var(--line); touch-action: none; position: relative; }
+    #stage3d canvas { display: block; width: 100% !important; height: 100% !important; }
+    .stage-hint { font-size: 12px; color: var(--muted); text-align: center; }
+    .ctrl-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .ctrl-actions button { width: auto; margin: 0; padding: 7px 12px; font-size: 12px; }
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
     .tabs button { width: auto; margin: 0; padding: 8px 12px; font-size: 13px; }
     .closet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
-    .item {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #fff;
-      padding: 8px;
-      display: grid;
-      gap: 6px;
-    }
+    .item { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 8px; display: grid; gap: 6px; }
     .item img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; }
     .item .meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 4px; }
     .item button { margin: 0; padding: 6px 8px; font-size: 12px; background: #fff; color: var(--danger); border-color: #f3c6c2; }
@@ -115,44 +65,52 @@
     <section class="card">
       <div class="eyebrow">Tu estilo, a tu manera</div>
       <h1>Viste lo que ya tienes.</h1>
-      <p>Guarda tus prendas favoritas con compresión automática e IndexedDB para tener mucho más espacio en tu iPhone.</p>
+      <p>Guarda tus prendas con compresión automática e IndexedDB y pruébalas en cuadros o en tu muñeco 3D girable.</p>
       <div class="row">
         <span class="pill" id="countPill">0 prendas</span>
         <span class="pill" id="sizePill">0 KB usados</span>
-        <button class="secondary" id="migrateBtn" style="width:auto;margin:0;padding:5px 10px;font-size:12px;display:none;">
-          Importar de localStorage
-        </button>
+        <button class="secondary" id="migrateBtn" style="width:auto;margin:0;padding:5px 10px;font-size:12px;display:none;">Importar de localStorage</button>
       </div>
     </section>
 
     <section class="card">
       <h2>Añade una prenda</h2>
-      <p>Se comprime automáticamente al subirla (sin tope de 5 MB por foto).</p>
+      <p>Se comprime automáticamente al subirla (sin tope de 5 MB por foto). Con PNG sin fondo se ve más limpio en el muñeco 3D.</p>
       <label class="drop" for="photoInput">
         <div style="font-size:26px;line-height:1;">+</div>
         <strong id="dropTitle">Elige una foto</strong>
         <small id="dropSub">JPG, PNG, WEBP o HEIC desde Fotos/Archivos</small>
       </label>
       <input id="photoInput" type="file" accept="image/*" />
-
       <label class="field" for="categorySelect">Categoría</label>
       <select id="categorySelect">
         <option value="Superior">Superior</option>
         <option value="Inferior">Inferior</option>
         <option value="Calzado" selected>Calzado</option>
       </select>
-
       <button id="saveBtn" disabled>Guardar prenda</button>
       <div class="msg" id="statusMsg"></div>
     </section>
 
     <section class="card">
       <h2>Tu combinación</h2>
-      <p>Toca una prenda de tu clóset para probarla.</p>
-      <div class="outfit-grid">
+      <p>Toca una prenda de tu clóset para ponerla en el muñeco 3D.</p>
+      <div class="mode-switch">
+        <button type="button" class="secondary" id="viewGridBtn">Cuadros</button>
+        <button type="button" class="secondary active" id="view3dBtn">Muñeco 3D</button>
+      </div>
+      <div class="outfit-grid" id="gridView" style="display:none;">
         <div class="slot"><span>Superior</span><div id="slotSuperior">Vacío</div></div>
         <div class="slot"><span>Inferior</span><div id="slotInferior">Vacío</div></div>
         <div class="slot"><span>Calzado</span><div id="slotCalzado">Vacío</div></div>
+      </div>
+      <div class="stage-3d-wrap" id="view3dWrap">
+        <div id="stage3d"></div>
+        <div class="stage-hint">Desliza con el dedo para girar el muñeco 3D</div>
+        <div class="ctrl-actions">
+          <button type="button" class="secondary" id="resetCamBtn">Centrar vista</button>
+          <button type="button" class="secondary" id="autoSpinBtn">Auto-giro: Sí</button>
+        </div>
       </div>
     </section>
 
@@ -168,22 +126,12 @@
     </section>
   </div>
 
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script>
-    const DB_NAME = "MyClosetDB";
-    const DB_VERSION = 1;
-    const STORE = "items";
-    const LEGACY_LS_KEY = "my_closet_items_v1";
-
-    const MAX_WIDTH = 800;
-    const JPEG_QUALITY = 0.78;
-
-    let db;
-    let items = [];
-    let currentFilter = "Todas";
-    let pendingBlob = null;
-    let pendingBytes = 0;
+    const DB_NAME = "MyClosetDB", DB_VERSION = 2, STORE = "items", META_STORE = "meta", LEGACY_LS_KEY = "my_closet_items_v1";
+    const MAX_WIDTH = 800, JPEG_QUALITY = 0.78;
+    let db, items = [], currentFilter = "Todas", pendingBlob = null, pendingMime = "image/jpeg", pendingBytes = 0;
     const selectedOutfit = { Superior: null, Inferior: null, Calzado: null };
-
     const $ = (id) => document.getElementById(id);
 
     function openDB() {
@@ -191,24 +139,20 @@
         const req = indexedDB.open(DB_NAME, DB_VERSION);
         req.onupgradeneeded = (e) => {
           const d = e.target.result;
-          if (!d.objectStoreNames.contains(STORE)) {
-            d.createObjectStore(STORE, { keyPath: "id" });
-          }
+          if (!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE, { keyPath: "id" });
+          if (!d.objectStoreNames.contains(META_STORE)) d.createObjectStore(META_STORE, { keyPath: "key" });
         };
         req.onsuccess = () => { db = req.result; resolve(db); };
         req.onerror = () => reject(req.error);
       });
     }
-
     function getAllItems() {
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE, "readonly");
-        const req = tx.objectStore(STORE).getAll();
+        const req = db.transaction(STORE, "readonly").objectStore(STORE).getAll();
         req.onsuccess = () => resolve(req.result.sort((a, b) => b.createdAt - a.createdAt));
         req.onerror = () => reject(req.error);
       });
     }
-
     function putItem(item) {
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE, "readwrite");
@@ -217,7 +161,6 @@
         tx.onerror = () => reject(tx.error);
       });
     }
-
     function deleteItemById(id) {
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE, "readwrite");
@@ -226,185 +169,198 @@
         tx.onerror = () => reject(tx.error);
       });
     }
-
     async function compressImage(file) {
       const bitmap = await createImageBitmap(file);
       const scale = Math.min(1, MAX_WIDTH / bitmap.width);
       const width = Math.max(1, Math.round(bitmap.width * scale));
       const height = Math.max(1, Math.round(bitmap.height * scale));
-
       const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(bitmap, 0, 0, width, height);
+      canvas.width = width; canvas.height = height;
+      canvas.getContext("2d").drawImage(bitmap, 0, 0, width, height);
       if (bitmap.close) bitmap.close();
-
-      const mime = file.type === "image/webp" ? "image/webp" : "image/jpeg";
+      const keepAlpha = file.type === "image/png" || file.type === "image/webp";
+      const mime = file.type === "image/webp" ? "image/webp" : (keepAlpha ? "image/png" : "image/jpeg");
       const blob = await new Promise((resolve) =>
-        canvas.toBlob((b) => resolve(b), mime, JPEG_QUALITY)
+        keepAlpha ? canvas.toBlob((b) => resolve(b), mime) : canvas.toBlob((b) => resolve(b), mime, JPEG_QUALITY)
       );
-      return blob;
+      return { blob, mime };
     }
-
     function formatBytes(bytes) {
       if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
       return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
     }
-
     function setStatus(text, type = "") {
-      const el = $("statusMsg");
-      el.textContent = text;
-      el.className = `msg ${type}`;
+      const el = $("statusMsg"); el.textContent = text; el.className = `msg ${type}`;
     }
-
     function renderStats() {
       const totalBytes = items.reduce((acc, it) => acc + (it.size || 0), 0);
       $("countPill").textContent = `${items.length} ${items.length === 1 ? "prenda" : "prendas"}`;
       $("sizePill").textContent = `${formatBytes(totalBytes)} usados`;
     }
 
+    let scene, camera, renderer, mannequinGroup, panelSuperior, panelInferior, panelCalzado;
+    let autoSpin = true, isDragging = false, prevX = 0, targetRotY = 0;
+    const textureLoader = new THREE.TextureLoader();
+
+    function makeGarmentPanel(w, h, y, z) {
+      const mesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(w, h),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.96, side: THREE.DoubleSide, roughness: 0.85 })
+      );
+      mesh.position.set(0, y, z); mesh.visible = false; return mesh;
+    }
+    function init3D() {
+      const container = $("stage3d");
+      if (!container || typeof THREE === "undefined") return;
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 1.35, 4.35);
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      container.innerHTML = ""; container.appendChild(renderer.domElement);
+
+      const hemi = new THREE.HemisphereLight(0xffffff, 0xcbc2b3, 1.15);
+      hemi.position.set(0, 5, 0); scene.add(hemi);
+      const dir = new THREE.DirectionalLight(0xffffff, 0.75);
+      dir.position.set(3, 5, 4); scene.add(dir);
+
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.0, 0.08, 40), new THREE.MeshStandardMaterial({ color: 0xd9d1c3, roughness: 0.9 }));
+      base.position.y = -0.04; scene.add(base);
+
+      mannequinGroup = new THREE.Group(); scene.add(mannequinGroup);
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xd6cfc2, roughness: 0.7 });
+      const jointMat = new THREE.MeshStandardMaterial({ color: 0xbcb3a3, roughness: 0.65 });
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 24), skinMat); head.position.set(0, 2.52, 0);
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.085, 0.16, 16), jointMat); neck.position.set(0, 2.26, 0);
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.25, 0.82, 24), skinMat); torso.position.set(0, 1.78, 0);
+      const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.27, 0.24, 24), jointMat); pelvis.position.set(0, 1.28, 0);
+      const armGeo = new THREE.CylinderGeometry(0.068, 0.055, 0.76, 14);
+      const leftArm = new THREE.Mesh(armGeo, skinMat); leftArm.position.set(-0.42, 1.74, 0); leftArm.rotation.z = 0.14;
+      const rightArm = new THREE.Mesh(armGeo, skinMat); rightArm.position.set(0.42, 1.74, 0); rightArm.rotation.z = -0.14;
+      const legGeo = new THREE.CylinderGeometry(0.115, 0.08, 0.98, 16);
+      const leftLeg = new THREE.Mesh(legGeo, skinMat); leftLeg.position.set(-0.14, 0.68, 0);
+      const rightLeg = new THREE.Mesh(legGeo, skinMat); rightLeg.position.set(0.14, 0.68, 0);
+      const footGeo = new THREE.BoxGeometry(0.16, 0.12, 0.30);
+      const leftFoot = new THREE.Mesh(footGeo, jointMat); leftFoot.position.set(-0.14, 0.10, 0.06);
+      const rightFoot = new THREE.Mesh(footGeo, jointMat); rightFoot.position.set(0.14, 0.10, 0.06);
+      mannequinGroup.add(head, neck, torso, pelvis, leftArm, rightArm, leftLeg, rightLeg, leftFoot, rightFoot);
+
+      panelSuperior = makeGarmentPanel(1.02, 0.92, 1.78, 0.34);
+      panelInferior = makeGarmentPanel(0.86, 1.04, 0.88, 0.29);
+      panelCalzado  = makeGarmentPanel(0.86, 0.44, 0.21, 0.28);
+      mannequinGroup.add(panelSuperior, panelInferior, panelCalzado);
+
+      const el = renderer.domElement;
+      el.addEventListener("pointerdown", (e) => { isDragging = true; prevX = e.clientX; autoSpin = false; $("autoSpinBtn").textContent = "Auto-giro: No"; });
+      window.addEventListener("pointermove", (e) => { if (!isDragging) return; targetRotY += (e.clientX - prevX) * 0.012; prevX = e.clientX; });
+      window.addEventListener("pointerup", () => { isDragging = false; });
+      window.addEventListener("resize", () => {
+        if (!container.clientWidth || !container.clientHeight) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix(); renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+      (function animate() {
+        requestAnimationFrame(animate);
+        if (autoSpin && !isDragging) targetRotY += 0.006;
+        mannequinGroup.rotation.y += (targetRotY - mannequinGroup.rotation.y) * 0.12;
+        renderer.render(scene, camera);
+      })();
+    }
+    function update3DLayer(cat, url) {
+      const panel = cat === "Superior" ? panelSuperior : (cat === "Inferior" ? panelInferior : panelCalzado);
+      if (!panel) return;
+      if (!url) { panel.visible = false; return; }
+      textureLoader.load(url, (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        if (panel.material.map) panel.material.map.dispose();
+        panel.material.map = tex; panel.material.needsUpdate = true; panel.visible = true;
+      });
+    }
     function renderOutfit() {
       for (const cat of ["Superior", "Inferior", "Calzado"]) {
-        const el = $(`slot${cat}`);
-        const id = selectedOutfit[cat];
-        const found = items.find((i) => i.id === id);
-        if (!found) {
-          el.innerHTML = "Vacío";
-          continue;
-        }
+        const slot = $(`slot${cat}`), id = selectedOutfit[cat], found = items.find((i) => i.id === id);
+        if (!found) { slot.innerHTML = "Vacío"; update3DLayer(cat, null); continue; }
         const url = URL.createObjectURL(found.blob);
-        el.innerHTML = `<img src="${url}" alt="${cat}" />`;
+        slot.innerHTML = `<img src="${url}" alt="${cat}" />`;
+        update3DLayer(cat, url);
       }
     }
-
     function renderCloset() {
       const grid = $("closetGrid");
-      const filtered = currentFilter === "Todas"
-        ? items
-        : items.filter((i) => i.category === currentFilter);
-
-      if (!filtered.length) {
-        grid.innerHTML = `<p style="grid-column:1/-1;">No hay prendas en esta vista.</p>`;
-        return;
-      }
-
+      const filtered = currentFilter === "Todas" ? items : items.filter((i) => i.category === currentFilter);
+      if (!filtered.length) { grid.innerHTML = `<p style="grid-column:1/-1;">No hay prendas en esta vista.</p>`; return; }
       grid.innerHTML = "";
       for (const it of filtered) {
         const url = URL.createObjectURL(it.blob);
-        const card = document.createElement("div");
-        card.className = "item";
-        card.innerHTML = `
-          <img src="${url}" alt="${it.category}" />
-          <div class="meta"><span>${it.category}</span><span>${formatBytes(it.size || 0)}</span></div>
-          <button type="button" data-del="${it.id}">Eliminar</button>
-        `;
-        card.querySelector("img").addEventListener("click", () => {
-          selectedOutfit[it.category] = it.id;
-          renderOutfit();
-        });
+        const card = document.createElement("div"); card.className = "item";
+        card.innerHTML = `<img src="${url}" alt="${it.category}" /><div class="meta"><span>${it.category}</span><span>${formatBytes(it.size || 0)}</span></div><button type="button" data-del="${it.id}">Eliminar</button>`;
+        card.querySelector("img").addEventListener("click", () => { selectedOutfit[it.category] = it.id; renderOutfit(); });
         card.querySelector("[data-del]").addEventListener("click", async () => {
           await deleteItemById(it.id);
-          for (const cat of Object.keys(selectedOutfit)) {
-            if (selectedOutfit[cat] === it.id) selectedOutfit[cat] = null;
-          }
+          for (const cat of Object.keys(selectedOutfit)) if (selectedOutfit[cat] === it.id) selectedOutfit[cat] = null;
           await refresh();
         });
         grid.appendChild(card);
       }
     }
-
     async function refresh() {
       items = await getAllItems();
-      renderStats();
-      renderOutfit();
-      renderCloset();
+      for (const cat of ["Superior", "Inferior", "Calzado"]) {
+        if (!selectedOutfit[cat]) { const first = items.find((i) => i.category === cat); if (first) selectedOutfit[cat] = first.id; }
+      }
+      renderStats(); renderOutfit(); renderCloset();
     }
-
     async function checkLegacyMigration() {
       const raw = localStorage.getItem(LEGACY_LS_KEY);
       if (!raw) return;
-      const btn = $("migrateBtn");
-      btn.style.display = "inline-block";
+      const btn = $("migrateBtn"); btn.style.display = "inline-block";
       btn.addEventListener("click", async () => {
         try {
           const oldItems = JSON.parse(raw);
-          if (!Array.isArray(oldItems) || !oldItems.length) return;
           for (const old of oldItems) {
             if (!old.dataUrl) continue;
-            const res = await fetch(old.dataUrl);
-            const blob = await res.blob();
-            await putItem({
-              id: old.id || crypto.randomUUID(),
-              category: old.category || "Superior",
-              blob,
-              size: blob.size,
-              createdAt: old.createdAt || Date.now()
-            });
+            const blob = await (await fetch(old.dataUrl)).blob();
+            await putItem({ id: old.id || crypto.randomUUID(), category: old.category || "Superior", blob, size: blob.size, createdAt: old.createdAt || Date.now() });
           }
-          localStorage.removeItem(LEGACY_LS_KEY);
-          btn.style.display = "none";
-          setStatus("Prendas migradas a IndexedDB.", "ok");
-          await refresh();
-        } catch {
-          setStatus("No se pudo migrar el respaldo anterior.", "err");
-        }
+          localStorage.removeItem(LEGACY_LS_KEY); btn.style.display = "none";
+          setStatus("Prendas migradas a IndexedDB.", "ok"); await refresh();
+        } catch { setStatus("No se pudo migrar el respaldo anterior.", "err"); }
       });
     }
 
+    $("viewGridBtn").addEventListener("click", () => { $("gridView").style.display = "grid"; $("view3dWrap").style.display = "none"; $("viewGridBtn").classList.add("active"); $("view3dBtn").classList.remove("active"); });
+    $("view3dBtn").addEventListener("click", () => { $("gridView").style.display = "none"; $("view3dWrap").style.display = "grid"; $("view3dBtn").classList.add("active"); $("viewGridBtn").classList.remove("active"); });
+    $("resetCamBtn").addEventListener("click", () => { targetRotY = 0; });
+    $("autoSpinBtn").addEventListener("click", () => { autoSpin = !autoSpin; $("autoSpinBtn").textContent = autoSpin ? "Auto-giro: Sí" : "Auto-giro: No"; });
+
     $("photoInput").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      setStatus("Comprimiendo foto...");
-      $("saveBtn").disabled = true;
+      const file = e.target.files?.[0]; if (!file) return;
+      setStatus("Comprimiendo foto..."); $("saveBtn").disabled = true;
       try {
-        const compressed = await compressImage(file);
-        pendingBlob = compressed;
-        pendingBytes = compressed.size;
+        const { blob, mime } = await compressImage(file);
+        pendingBlob = blob; pendingMime = mime; pendingBytes = blob.size;
         $("dropTitle").textContent = file.name;
         $("dropSub").textContent = `Lista: ${formatBytes(pendingBytes)} (original ${formatBytes(file.size)})`;
-        $("saveBtn").disabled = false;
-        setStatus("Foto lista para guardar.", "ok");
-      } catch {
-        pendingBlob = null;
-        setStatus("No se pudo procesar esa imagen.", "err");
-      }
+        $("saveBtn").disabled = false; setStatus("Foto lista para guardar.", "ok");
+      } catch { pendingBlob = null; setStatus("No se pudo procesar esa imagen.", "err"); }
     });
-
     $("saveBtn").addEventListener("click", async () => {
       if (!pendingBlob) return;
       const category = $("categorySelect").value;
       const id = crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random());
-      await putItem({
-        id,
-        category,
-        blob: pendingBlob,
-        size: pendingBytes,
-        createdAt: Date.now()
-      });
-      pendingBlob = null;
-      pendingBytes = 0;
-      $("photoInput").value = "";
-      $("dropTitle").textContent = "Elige una foto";
-      $("dropSub").textContent = "JPG, PNG, WEBP o HEIC desde Fotos/Archivos";
-      $("saveBtn").disabled = true;
-      selectedOutfit[category] = id;
-      setStatus("Prenda guardada en IndexedDB.", "ok");
-      await refresh();
+      await putItem({ id, category, blob: pendingBlob, mime: pendingMime, size: pendingBytes, createdAt: Date.now() });
+      pendingBlob = null; pendingBytes = 0; $("photoInput").value = "";
+      $("dropTitle").textContent = "Elige una foto"; $("dropSub").textContent = "JPG, PNG, WEBP o HEIC desde Fotos/Archivos";
+      $("saveBtn").disabled = true; selectedOutfit[category] = id;
+      setStatus("Prenda guardada en IndexedDB.", "ok"); await refresh();
     });
-
     document.querySelectorAll("#filterTabs button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        currentFilter = btn.dataset.filter;
-        renderCloset();
-      });
+      btn.addEventListener("click", () => { currentFilter = btn.dataset.filter; renderCloset(); });
     });
 
-    (async function init() {
-      await openDB();
-      await checkLegacyMigration();
-      await refresh();
-    })();
+    (async function init() { init3D(); await openDB(); await checkLegacyMigration(); await refresh(); })();
   </script>
 </body>
 </html>
