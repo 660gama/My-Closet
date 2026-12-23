@@ -46,7 +46,7 @@
     .slot span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .slot img { width: 100%; height: 92px; object-fit: contain; border-radius: 8px; }
     .stage-3d-wrap { margin-top: 12px; border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 10px; display: grid; gap: 8px; }
-    #stage3d { width: 100%; height: 420px; border-radius: 12px; overflow: hidden; background: linear-gradient(180deg, #f5f2eb 0%, #e5ded2 100%); border: 1px solid var(--line); touch-action: none; position: relative; }
+    #stage3d { width: 100%; height: 430px; border-radius: 12px; overflow: hidden; background: linear-gradient(180deg, #f5f2eb 0%, #e5ded2 100%); border: 1px solid var(--line); touch-action: none; position: relative; }
     #stage3d canvas { display: block; width: 100% !important; height: 100% !important; }
     .stage-hint { font-size: 12px; color: var(--muted); text-align: center; }
     .ctrl-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
@@ -109,7 +109,7 @@
         <div class="stage-hint">Desliza con el dedo para girar el muñeco 3D</div>
         <div class="ctrl-actions">
           <button type="button" class="secondary" id="resetCamBtn">Centrar vista</button>
-          <button type="button" class="secondary" id="autoSpinBtn">Auto-giro: Sí</button>
+          <button type="button" class="secondary" id="autoSpinBtn">Auto-giro: No</button>
         </div>
       </div>
     </section>
@@ -199,7 +199,7 @@
     }
 
     let scene, camera, renderer, mannequinGroup, panelSuperior, panelInferior, panelCalzado;
-    let autoSpin = true, isDragging = false, prevX = 0, targetRotY = 0;
+    let autoSpin = false, isDragging = false, prevX = 0, targetRotY = 0;
     const textureLoader = new THREE.TextureLoader();
 
     function makeGarmentPanel(w, h, y, z) {
@@ -217,7 +217,7 @@
       if (!container || typeof THREE === "undefined") return;
       scene = new THREE.Scene();
       camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 100);
-      camera.position.set(0, 1.38, 4.45);
+      camera.position.set(0, 1.38, 4.4);
 
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -225,7 +225,7 @@
       container.innerHTML = "";
       container.appendChild(renderer.domElement);
 
-      const hemi = new THREE.HemisphereLight(0xffffff, 0xd8d0c3, 1.35);
+      const hemi = new THREE.HemisphereLight(0xffffff, 0xd8d0c3, 1.4);
       hemi.position.set(0, 5, 0);
       scene.add(hemi);
       const dir = new THREE.DirectionalLight(0xffffff, 0.85);
@@ -233,8 +233,8 @@
       scene.add(dir);
 
       const base = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.92, 0.98, 0.07, 48),
-        new THREE.MeshStandardMaterial({ color: 0xd6cec0, roughness: 0.85 })
+        new THREE.CylinderGeometry(0.95, 1.0, 0.07, 48),
+        new THREE.MeshStandardMaterial({ color: 0xc8c0b3, roughness: 0.88 })
       );
       base.position.y = -0.035;
       scene.add(base);
@@ -242,50 +242,50 @@
       mannequinGroup = new THREE.Group();
       scene.add(mannequinGroup);
 
-      const bodyMat = new THREE.MeshStandardMaterial({ color: 0xd8d1c5, roughness: 0.62, metalness: 0.04 });
-      const jointMat = new THREE.MeshStandardMaterial({ color: 0xc2b9aa, roughness: 0.58 });
+      const bodyMat = new THREE.MeshStandardMaterial({ color: 0xbcb4a8, roughness: 0.65, metalness: 0.04 });
+      const jointMat = new THREE.MeshStandardMaterial({ color: 0xaba397, roughness: 0.6 });
 
       const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 28, 28), bodyMat);
       head.position.set(0, 2.48, 0);
       const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.09, 0.24, 20), jointMat);
       neck.position.set(0, 2.24, 0);
 
-      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.24, 0.82, 28), bodyMat);
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.23, 0.82, 28), bodyMat);
       torso.position.set(0, 1.76, 0);
-      const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.26, 0.24, 28), jointMat);
+      const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.24, 0.24, 28), jointMat);
       pelvis.position.set(0, 1.25, 0);
 
-      const shoulderGeo = new THREE.SphereGeometry(0.095, 20, 20);
-      const lShoulder = new THREE.Mesh(shoulderGeo, jointMat); lShoulder.position.set(-0.34, 2.08, 0);
-      const rShoulder = new THREE.Mesh(shoulderGeo, jointMat); rShoulder.position.set(0.34, 2.08, 0);
+      const shoulderGeo = new THREE.SphereGeometry(0.09, 20, 20);
+      const lShoulder = new THREE.Mesh(shoulderGeo, jointMat); lShoulder.position.set(-0.31, 2.08, 0);
+      const rShoulder = new THREE.Mesh(shoulderGeo, jointMat); rShoulder.position.set(0.31, 2.08, 0);
 
-      const upperArmGeo = new THREE.CylinderGeometry(0.072, 0.062, 0.42, 18);
-      const lUpperArm = new THREE.Mesh(upperArmGeo, bodyMat); lUpperArm.position.set(-0.36, 1.86, 0); lUpperArm.rotation.z = 0.09;
-      const rUpperArm = new THREE.Mesh(upperArmGeo, bodyMat); rUpperArm.position.set(0.36, 1.86, 0); rUpperArm.rotation.z = -0.09;
+      const upperArmGeo = new THREE.CylinderGeometry(0.068, 0.058, 0.42, 18);
+      const lUpperArm = new THREE.Mesh(upperArmGeo, bodyMat); lUpperArm.position.set(-0.33, 1.86, 0); lUpperArm.rotation.z = 0.07;
+      const rUpperArm = new THREE.Mesh(upperArmGeo, bodyMat); rUpperArm.position.set(0.33, 1.86, 0); rUpperArm.rotation.z = -0.07;
 
-      const elbowGeo = new THREE.SphereGeometry(0.06, 16, 16);
-      const lElbow = new THREE.Mesh(elbowGeo, jointMat); lElbow.position.set(-0.38, 1.65, 0);
-      const rElbow = new THREE.Mesh(elbowGeo, jointMat); rElbow.position.set(0.38, 1.65, 0);
+      const elbowGeo = new THREE.SphereGeometry(0.056, 16, 16);
+      const lElbow = new THREE.Mesh(elbowGeo, jointMat); lElbow.position.set(-0.34, 1.65, 0);
+      const rElbow = new THREE.Mesh(elbowGeo, jointMat); rElbow.position.set(0.34, 1.65, 0);
 
-      const forearmGeo = new THREE.CylinderGeometry(0.06, 0.048, 0.40, 18);
-      const lForearm = new THREE.Mesh(forearmGeo, bodyMat); lForearm.position.set(-0.39, 1.44, 0.01); lForearm.rotation.z = 0.04;
-      const rForearm = new THREE.Mesh(forearmGeo, bodyMat); rForearm.position.set(0.39, 1.44, 0.01); rForearm.rotation.z = -0.04;
+      const forearmGeo = new THREE.CylinderGeometry(0.056, 0.046, 0.40, 18);
+      const lForearm = new THREE.Mesh(forearmGeo, bodyMat); lForearm.position.set(-0.35, 1.44, 0.01); lForearm.rotation.z = 0.03;
+      const rForearm = new THREE.Mesh(forearmGeo, bodyMat); rForearm.position.set(0.35, 1.44, 0.01); rForearm.rotation.z = -0.03;
 
-      const handGeo = new THREE.SphereGeometry(0.055, 16, 16);
-      const lHand = new THREE.Mesh(handGeo, jointMat); lHand.position.set(-0.40, 1.22, 0.02);
-      const rHand = new THREE.Mesh(handGeo, jointMat); rHand.position.set(0.40, 1.22, 0.02);
+      const handGeo = new THREE.SphereGeometry(0.052, 16, 16);
+      const lHand = new THREE.Mesh(handGeo, jointMat); lHand.position.set(-0.36, 1.22, 0.02);
+      const rHand = new THREE.Mesh(handGeo, jointMat); rHand.position.set(0.36, 1.22, 0.02);
 
-      const legGeo = new THREE.CylinderGeometry(0.11, 0.078, 1.04, 20);
-      const lLeg = new THREE.Mesh(legGeo, bodyMat); lLeg.position.set(-0.14, 0.64, 0);
-      const rLeg = new THREE.Mesh(legGeo, bodyMat); rLeg.position.set(0.14, 0.64, 0);
+      const legGeo = new THREE.CylinderGeometry(0.105, 0.076, 1.04, 20);
+      const lLeg = new THREE.Mesh(legGeo, bodyMat); lLeg.position.set(-0.13, 0.64, 0);
+      const rLeg = new THREE.Mesh(legGeo, bodyMat); rLeg.position.set(0.13, 0.64, 0);
 
-      const kneeGeo = new THREE.SphereGeometry(0.082, 16, 16);
-      const lKnee = new THREE.Mesh(kneeGeo, jointMat); lKnee.position.set(-0.14, 0.66, 0.01);
-      const rKnee = new THREE.Mesh(kneeGeo, jointMat); rKnee.position.set(0.14, 0.66, 0.01);
+      const kneeGeo = new THREE.SphereGeometry(0.078, 16, 16);
+      const lKnee = new THREE.Mesh(kneeGeo, jointMat); lKnee.position.set(-0.13, 0.66, 0.01);
+      const rKnee = new THREE.Mesh(kneeGeo, jointMat); rKnee.position.set(0.13, 0.66, 0.01);
 
-      const footGeo = new THREE.BoxGeometry(0.15, 0.10, 0.28);
-      const lFoot = new THREE.Mesh(footGeo, jointMat); lFoot.position.set(-0.14, 0.07, 0.06);
-      const rFoot = new THREE.Mesh(footGeo, jointMat); rFoot.position.set(0.14, 0.07, 0.06);
+      const footGeo = new THREE.BoxGeometry(0.14, 0.09, 0.25);
+      const lFoot = new THREE.Mesh(footGeo, jointMat); lFoot.position.set(-0.13, 0.06, 0.04);
+      const rFoot = new THREE.Mesh(footGeo, jointMat); rFoot.position.set(0.13, 0.06, 0.04);
 
       mannequinGroup.add(
         head, neck, torso, pelvis,
@@ -293,9 +293,9 @@
         lLeg, rLeg, lKnee, rKnee, lFoot, rFoot
       );
 
-      panelSuperior = makeGarmentPanel(1.06, 0.96, 1.76, 0.34);
-      panelInferior = makeGarmentPanel(0.84, 1.04, 0.86, 0.30);
-      panelCalzado  = makeGarmentPanel(0.76, 0.42, 0.15, 0.27);
+      panelSuperior = makeGarmentPanel(1.18, 1.04, 1.72, 0.28);
+      panelInferior = makeGarmentPanel(0.72, 1.24, 0.72, 0.24);
+      panelCalzado  = makeGarmentPanel(0.68, 0.34, 0.14, 0.25);
       mannequinGroup.add(panelSuperior, panelInferior, panelCalzado);
 
       const el = renderer.domElement;
