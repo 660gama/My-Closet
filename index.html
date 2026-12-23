@@ -293,9 +293,9 @@
         lLeg, rLeg, lKnee, rKnee, lFoot, rFoot
       );
 
-      panelSuperior = makeGarmentPanel(1.18, 1.04, 1.72, 0.28);
-      panelInferior = makeGarmentPanel(0.72, 1.24, 0.72, 0.24);
-      panelCalzado  = makeGarmentPanel(0.68, 0.34, 0.14, 0.25);
+      panelSuperior = makeGarmentPanel(1.14, 0.98, 1.74, 0.28);
+      panelInferior = makeGarmentPanel(1.18, 1.28, 0.74, 0.25);
+      panelCalzado  = makeGarmentPanel(0.76, 0.36, 0.14, 0.26);
       mannequinGroup.add(panelSuperior, panelInferior, panelCalzado);
 
       const el = renderer.domElement;
@@ -329,6 +329,18 @@
         if (panel.material.map) panel.material.map.dispose();
         panel.material.map = tex;
         panel.material.needsUpdate = true;
+
+        const img = tex.image;
+        if (img && img.width && img.height) {
+          const aspect = img.width / img.height;
+          if (cat === "Inferior") {
+            panel.scale.set(Math.min(1.45, Math.max(0.95, aspect * 1.45)), 1, 1);
+          } else if (cat === "Superior") {
+            panel.scale.set(Math.min(1.25, Math.max(0.95, aspect * 1.05)), 1, 1);
+          } else {
+            panel.scale.set(1, 1, 1);
+          }
+        }
         panel.visible = true;
       });
     }
